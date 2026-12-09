@@ -1,76 +1,148 @@
 
 <!DOCTYPE html>
 <html lang="pt-PT">
-<link rel="icon" type="image/png" href="favicon.png?v=1">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport"
           content="width=device-width, initial-scale=1.0">
 
-    <title>Menu do Dia | Four Kitchens</title>
+    <title>Carta |  Four Kitchens</title>
 
-    <link rel="stylesheet" href="style.css?v=2">
+    <link rel="icon" type="image/png" href="favicon.png">
+    <link rel="stylesheet" href="style.css?v=4">
+
     <script src="https://cdn.jsdelivr.net/npm/papaparse@5.4.1/papaparse.min.js" defer></script>
-    <script src="script.js?v=2" defer></script>
+    <script src="script.js?v=4" defer></script>
 </head>
 <body>
 
+    <header class="cabecalho">
+        <img src="logo.png"
+             alt="Four Kitchens"
+             class="logo">
+    </header>
+
+    <!-- Navegação fixa -->
+    <nav class="navegacao">
+        <a href="#carta" class="ativo">Carta</a>
+        <a href="#diarias">Diárias</a>
+        <a href="#bebidas">Bebidas</a>
+        <a href="#vinhos">Vinhos</a>
+    </nav>
+
     <main class="menu">
 
-        <header>
-            <img src="logo.png" alt="Four Kitchens"
-                 class="logo">
-        </header>
-
-        <p id="status" role="status">A carregar o menu...</p>
-
-        <div id="conteudo" hidden>
+        <!-- CARTA PRINCIPAL -->
+        <section id="carta" class="secao-menu">
 
             <div class="titulo">
-                <p id="dia"></p>
-                <h1>Prato do Dia</h1>
+                <p> Four Kitchens</p>
+                <h1>Carta da Casa</h1>
             </div>
 
-            <section class="menu-completo">
-                <h2>Menu Completo</h2>
-                <strong id="preco_menu"></strong>
+            <div id="lista-carta" aria-live="polite">
+                A carregar a carta...
+            </div>
 
-                <p>
-                    <span id="sopa"></span>
-                    + Prato principal + Bebida + Café
-                </p>
-            </section>
+        </section>
 
-            <section class="prato">
-                <h2>Peixe do Dia</h2>
-                <p id="peixe"></p>
-            </section>
+        <!-- MENU DIÁRIO -->
+        <section id="diarias" class="secao-menu">
 
-            <section class="prato">
-                <h2>Carne do Dia</h2>
-                <p id="carne"></p>
-            </section>
+            <p id="status" role="status">
+                A carregar o menu...
+            </p>
 
-            <section class="prato">
-                <h2>Menu Especial</h2>
+            <div id="conteudo" hidden>
 
-                <div class="especial">
-                    <h3 id="especial"></h3>
-                    <strong id="preco_especial"></strong>
+                <div class="titulo">
+                    <p id="dia"></p>
+                    <h1>Prato do Dia</h1>
                 </div>
 
-                <p id="acompanhamentos"></p>
-            </section>
+                <section class="menu-completo">
+                    <h2>Menu Completo</h2>
 
-            <footer>
-                <h2 id="premium"></h2>
-                <p id="rodape"></p>
-            </footer>
+                    <strong id="preco_menu"></strong>
 
-        </div>
+                    <p>
+                        <span id="sopa"></span>
+                        + Prato principal + Bebida + Café
+                    </p>
+                </section>
+
+                <section class="prato">
+                    <h2>Peixe do Dia</h2>
+                    <p id="peixe"></p>
+                </section>
+
+                <section class="prato">
+                    <h2>Carne do Dia</h2>
+                    <p id="carne"></p>
+                </section>
+
+                <section class="prato">
+                    <h2>Menu Especial</h2>
+
+                    <div class="especial">
+                        <h3 id="especial"></h3>
+                        <strong id="preco_especial"></strong>
+                    </div>
+
+                    <p id="acompanhamentos"></p>
+                </section>
+
+                <div class="rodape-diarias">
+                    <h2 id="premium"></h2>
+                    <p id="rodape"></p>
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- BEBIDAS -->
+        <section id="bebidas" class="secao-menu">
+
+            <div class="titulo">
+                <p> Four Kitchens</p>
+                <h1>Carta de Bebidas</h1>
+            </div>
+
+            <div id="lista-bebidas" aria-live="polite">
+                A carregar as bebidas...
+            </div>
+
+        </section>
+
+        <!-- VINHOS -->
+        <section id="vinhos" class="secao-menu">
+
+            <div class="titulo">
+                <p>Four Kitchens</p>
+                <h1>Carta de Vinhos</h1>
+            </div>
+
+            <div id="lista-vinhos" aria-live="polite">
+                A carregar a carta de vinhos...
+            </div>
+
+        </section>
+
+        <footer>
+            <img src="logo.png"
+                 alt=" Four Kitchens"
+                 class="logo-rodape">
+
+            <p>Obrigado pela sua visita.</p>
+            <p>Bom apetite!</p>
+
+            <a href="#carta" class="voltar">
+                Voltar ao início da carta ↑
+            </a>
+        </footer>
 
     </main>
 
 </body>
 </html>
-    
