@@ -14,7 +14,33 @@ const campos = [
     "rodape"
 ];
 
+const diasSemana = [
+    "domingo",
+    "segunda",
+    "terca",
+    "quarta",
+    "quinta",
+    "sexta",
+    "sabado"
+];
+
 let carregando = false;
+
+// Identifica o dia atual no horário de Portugal.
+function obterDiaAtual() {
+
+    const dia = new Intl.DateTimeFormat("en-US", {
+        weekday: "short",
+        timeZone: "Europe/Lisbon"
+    }).format(new Date());
+
+    const dias = [
+        "Sun", "Mon", "Tue", "Wed",
+        "Thu", "Fri", "Sat"
+    ];
+
+    return diasSemana[dias.indexOf(dia)];
+}
 
 async function carregarMenu() {
 
@@ -38,13 +64,22 @@ async function carregarMenu() {
 
         const resultado = Papa.parse(csv, {
             header: true,
-            skipEmptyLines: true
+            skipEmptyLines: true,
+            transformHeader: header => header.trim()
         });
 
+        // Descobre qual coluna deve ser utilizada.
+        const diaAtual = obterDiaAtual();
+
+        if (!resultado.meta.fields.includes(diaAtual)) {
+            throw new Error("Coluna do dia não encontrada.");
+        }
+
+        // Obtém os dados do dia correspondente.
         const dados = Object.fromEntries(
             resultado.data.map(linha => [
                 linha.campo?.trim(),
-                linha.valor
+                linha[diaAtual]
             ])
         );
 
@@ -52,6 +87,7 @@ async function carregarMenu() {
             throw new Error("A folha está incompleta.");
         }
 
+        // Atualiza o conteúdo do site.
         campos.forEach(campo => {
             document.getElementById(campo).textContent =
                 dados[campo] ?? "";
@@ -59,6 +95,8 @@ async function carregarMenu() {
 
         conteudo.hidden = false;
         status.hidden = true;
+
+        console.log("Menu carregado:", diaAtual);
 
     } catch (erro) {
 
@@ -77,8 +115,8 @@ async function carregarMenu() {
     }
 }
 
-// Carrega o menu ao abrir a página.
+// Carrega o menu ao abrir o site.
 carregarMenu();
 
-// Verifica atualizações a cada 60 segundos.
+// Atualiza automaticamente a cada minuto.
 setInterval(carregarMenu, 60000);
