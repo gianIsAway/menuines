@@ -1,0 +1,75 @@
+
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Menu do Dia | Steakhouse Batalha</title>
+
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/papaparse@5.4.1/papaparse.min.js" defer></script>
+    <script src="script.js" defer></script>
+</head>
+<body>
+
+    <main class="menu">
+
+        <header>
+            <img src="logo.png" alt="Steakhouse Batalha"
+                 class="logo">
+        </header>
+
+        <p id="status" role="status">A carregar o menu...</p>
+
+        <div id="conteudo" hidden>
+
+            <div class="titulo">
+                <p id="dia"></p>
+                <h1>Prato do Dia</h1>
+            </div>
+
+            <section class="menu-completo">
+                <h2>Menu Completo</h2>
+                <strong id="preco_menu"></strong>
+
+                <p>
+                    <span id="sopa"></span>
+                    + Prato principal + Bebida + Café
+                </p>
+            </section>
+
+            <section class="prato">
+                <h2>Peixe do Dia</h2>
+                <p id="peixe"></p>
+            </section>
+
+            <section class="prato">
+                <h2>Carne do Dia</h2>
+                <p id="carne"></p>
+            </section>
+
+            <section class="prato">
+                <h2>Menu Especial</h2>
+
+                <div class="especial">
+                    <h3 id="especial"></h3>
+                    <strong id="preco_especial"></strong>
+                </div>
+
+                <p id="acompanhamentos"></p>
+            </section>
+
+            <footer>
+                <h2 id="premium"></h2>
+                <p id="rodape"></p>
+            </footer>
+
+        </div>
+
+    </main>
+
+</body>
+</html>
+    

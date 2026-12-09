@@ -1,0 +1,148 @@
+
+:root {
+    --fundo: #141210;
+    --dourado: #c6a36a;
+    --texto: #f4ecdf;
+    --secundario: #c8bfb0;
+    --linha: #514330;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: var(--fundo);
+    color: var(--texto);
+    font-family: Arial, sans-serif;
+    line-height: 1.6;
+}
+
+.menu {
+    max-width: 600px;
+    margin: 0 auto;
+    padding: 30px 25px;
+}
+
+header {
+    text-align: center;
+    padding-bottom: 25px;
+    border-bottom: 1px solid var(--dourado);
+}
+
+.logo {
+    width: 220px;
+    max-width: 80%;
+    height: auto;
+}
+
+.titulo {
+    text-align: center;
+    padding: 25px 0;
+}
+
+#dia {
+    color: var(--dourado);
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    font-size: 13px;
+}
+
+h1 {
+    font-family: Georgia, serif;
+    font-size: 36px;
+    font-weight: normal;
+}
+
+h2 {
+    color: var(--dourado);
+    font-size: 13px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+}
+
+.menu-completo {
+    border: 1px solid var(--dourado);
+    padding: 25px 20px;
+    text-align: center;
+    margin-bottom: 10px;
+}
+
+#preco_menu {
+    display: block;
+    font-family: Georgia, serif;
+    font-size: 44px;
+    color: var(--dourado);
+    margin-bottom: 10px;
+}
+
+.prato {
+    padding: 25px 0;
+    border-bottom: 1px solid var(--linha);
+}
+
+.prato p {
+    font-size: 17px;
+}
+
+.especial {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 10px;
+}
+
+.especial h3 {
+    font-family: Georgia, serif;
+    font-size: 25px;
+    font-weight: normal;
+}
+
+#preco_especial {
+    color: var(--dourado);
+    font-size: 25px;
+}
+
+#acompanhamentos {
+    color: var(--secundario);
+    font-size: 15px;
+}
+
+footer {
+    text-align: center;
+    padding: 30px 0;
+}
+
+footer p {
+    font-family: Georgia, serif;
+    font-style: italic;
+    font-size: 18px;
+}
+
+#status {
+    text-align: center;
+    padding: 20px 0;
+    color: var(--dourado);
+}
+
+[hidden] {
+    display: none !important;
+}
+
+@media (max-width: 480px) {
+    .menu {
+        padding: 20px;
+    }
+
+    h1 {
+        font-size: 30px;
+    }
+
+    .logo {
+        width: 180px;
+    }
+}
