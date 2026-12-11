@@ -8,11 +8,6 @@ const PLANILHAS = {
     vinhos: "https://docs.google.com/spreadsheets/d/e/2PACX-1vR7IVUT7caI0wC42lFBxYjv7HpYysTHyryiWGmmNKgXaxqx6oE1lsO9-KIj8EXpTRakIBg19RhR6QRx/pub?gid=1573042195&single=true&output=csv"
 };
 
-const camposDiarias = [
-    "dia", "sopa", "preco_semana", "preco_fim_semana",
-    "peixe", "premium", "rodape"
-];
-
 let carregando = false;
 
 
@@ -40,104 +35,43 @@ async function lerPlanilha(url) {
 }
 
 
-// IDENTIFICAR O DIA ATUAL EM PORTUGAL
-
-function obterDiaAtual() {
-
-    const dia = new Intl.DateTimeFormat("en-US", {
-        weekday: "short",
-        timeZone: "Europe/Lisbon"
-    }).format(new Date());
-
-    const dias = {
-        Sun: "domingo",
-        Mon: "segunda",
-        Tue: "terca",
-        Wed: "quarta",
-        Thu: "quinta",
-        Fri: "sexta",
-        Sat: "sabado"
-    };
-
-    return dias[dia];
-}
-
-
-// CARREGAR AS DIÁRIAS
-
-function formatarPrecoDiaria(valor) {
-    const texto = String(valor ?? "").trim();
-    if (!texto) return "";
-    return texto.includes("€") ? texto : `${texto} €`;
-}
-
+// MENU DIÁRIO FIXO
 async function carregarDiarias() {
-
     const status = document.getElementById("status");
     const conteudo = document.getElementById("conteudo");
-
     try {
-
-        const resultado = await lerPlanilha(
-            PLANILHAS.diarias
-        );
-
-        const diaAtual = obterDiaAtual();
-
-        if (!resultado.meta.fields?.includes(diaAtual)) {
-            throw new Error("Coluna do dia não encontrada.");
-        }
-
-        const dados = Object.fromEntries(
-            resultado.data.map(linha => [
-                linha.campo?.trim(),
-                linha[diaAtual]
-            ])
-        );
-
-        if (!camposDiarias.every(campo => campo in dados)) {
-            throw new Error("A folha está incompleta.");
-        }
-
+        const resultado = await lerPlanilha(PLANILHAS.diarias);
+        const colunas = ["categoria", "nome", "descricao", "preco", "ativo", "ordem"];
+        if (!colunas.every(c => resultado.meta.fields?.includes(c))) throw new Error("Colunas incorretas nas diárias.");
+        const produtos = resultado.data.filter(p => p.nome?.trim() && p.ativo?.trim().toUpperCase() === "SIM").sort((a,b) => Number(a.ordem || 9999)-Number(b.ordem || 9999));
         const fragmento = document.createDocumentFragment();
-
-        for (const linha of resultado.data) {
-            const campo = linha.campo?.trim() || "";
-            const valor = String(linha[diaAtual] ?? "").trim();
-            if (!campo.startsWith("prato:") || !valor) continue;
-            const nome = campo.slice(6).trim();
-            if (!nome) continue;
-            fragmento.appendChild(criarProduto({
-                nome,
-                preco: formatarPrecoDiaria(valor),
-                descricao: dados[`acompanhamento:${nome}`] ?? ""
-            }));
+        const categorias = new Map();
+        for (const p of produtos) {
+            const categoria = p.categoria?.trim() || "Pratos à escolha";
+            if (!categorias.has(categoria)) categorias.set(categoria, []);
+            categorias.get(categoria).push(p);
         }
-
-        camposDiarias.forEach(campo => {
-            document.getElementById(campo).textContent =
-                campo.startsWith("preco_")
-                    ? formatarPrecoDiaria(dados[campo])
-                    : dados[campo] ?? "";
-        });
+        for (const [categoria, itens] of categorias) {
+            const secao = document.createElement("section");
+            secao.className = categoria === "Menu completo" ? "menu-completo" : "prato";
+            const titulo = document.createElement("h2");
+            titulo.textContent = categoria;
+            secao.appendChild(titulo);
+            for (const p of itens) {
+                const valor = String(p.preco ?? "").trim();
+                secao.appendChild(criarProduto({...p, preco: valor && !valor.includes("€") ? valor + " €" : valor}));
+            }
+            fragmento.appendChild(secao);
+        }
         document.getElementById("lista-diarias").replaceChildren(fragmento);
-
         conteudo.hidden = false;
         status.hidden = true;
-
     } catch (erro) {
-
         console.error("Erro nas diárias:", erro);
-
         status.hidden = false;
-
-        status.textContent = conteudo.hidden
-            ? "Menu diário temporariamente indisponível."
-            : "Não foi possível confirmar a atualização.";
-
+        status.textContent = conteudo.hidden ? "Menu diário temporariamente indisponível." : "Não foi possível confirmar a atualização.";
     }
 }
-
 
 // CRIAR UM PRODUTO
 
