@@ -9,10 +9,10 @@
     <title>Carta |  Four Kitchens</title>
 
     <link rel="icon" type="image/png" href="favicon.png">
-    <link rel="stylesheet" href="style.css?v=4">
+    <link rel="stylesheet" href="style.css?v=5">
 
     <script src="https://cdn.jsdelivr.net/npm/papaparse@5.4.1/papaparse.min.js" defer></script>
-    <script src="script.js?v=4" defer></script>
+    <script src="script.js?v=5" defer></script>
 </head>
 <body>
 
@@ -43,7 +43,14 @@
             <div id="lista-carta" aria-live="polite">
                 A carregar a carta...
             </div>
-
+            <div class="aviso-alergenios">
+    <h2>Alergénios e intolerâncias alimentares</h2>
+    <p>
+        Caso tenha alguma alergia ou intolerância
+        alimentar, por favor, informe a nossa equipa
+        antes de efetuar o seu pedido.
+    </p>
+</div>
         </section>
 
         <!-- MENU DIÁRIO -->
@@ -57,17 +64,20 @@
 
                 <div class="titulo">
                     <p id="dia"></p>
-                    <h1>Prato do Dia</h1>
+                    <h1>Menu Diário</h1>
                 </div>
 
                 <section class="menu-completo">
                     <h2>Menu Completo</h2>
 
-                    <strong id="preco_menu"></strong>
+                    <div class="precos-diarias">
+                        <div>Dias de semana — <strong id="preco_semana"></strong></div>
+                        <div>Fins de semana — <strong id="preco_fim_semana"></strong></div>
+                    </div>
 
                     <p>
                         <span id="sopa"></span>
-                        + Prato principal + Bebida + Café
+                        + Prato principal à escolha + Bebida + Café
                     </p>
                 </section>
 
@@ -77,19 +87,8 @@
                 </section>
 
                 <section class="prato">
-                    <h2>Carne do Dia</h2>
-                    <p id="carne"></p>
-                </section>
-
-                <section class="prato">
-                    <h2>Menu Especial</h2>
-
-                    <div class="especial">
-                        <h3 id="especial"></h3>
-                        <strong id="preco_especial"></strong>
-                    </div>
-
-                    <p id="acompanhamentos"></p>
+                    <h2 class="categoria-titulo">Pratos à escolha</h2>
+                    <div id="lista-diarias"></div>
                 </section>
 
                 <div class="rodape-diarias">
@@ -98,6 +97,14 @@
                 </div>
 
             </div>
+            <div class="aviso-alergenios">
+    <h2>Alergénios e intolerâncias alimentares</h2>
+    <p>
+        Caso tenha alguma alergia ou intolerância
+        alimentar, por favor, informe a nossa equipa
+        antes de efetuar o seu pedido.
+    </p>
+</div>
 
         </section>
 

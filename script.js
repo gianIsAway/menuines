@@ -9,16 +9,8 @@ const PLANILHAS = {
 };
 
 const camposDiarias = [
-    "dia",
-    "sopa",
-    "preco_menu",
-    "peixe",
-    "carne",
-    "especial",
-    "acompanhamentos",
-    "preco_especial",
-    "premium",
-    "rodape"
+    "dia", "sopa", "preco_semana", "preco_fim_semana",
+    "peixe", "premium", "rodape"
 ];
 
 let carregando = false;
@@ -73,6 +65,12 @@ function obterDiaAtual() {
 
 // CARREGAR AS DIÁRIAS
 
+function formatarPrecoDiaria(valor) {
+    const texto = String(valor ?? "").trim();
+    if (!texto) return "";
+    return texto.includes("€") ? texto : `${texto} €`;
+}
+
 async function carregarDiarias() {
 
     const status = document.getElementById("status");
@@ -101,12 +99,28 @@ async function carregarDiarias() {
             throw new Error("A folha está incompleta.");
         }
 
+        const fragmento = document.createDocumentFragment();
+
+        for (const linha of resultado.data) {
+            const campo = linha.campo?.trim() || "";
+            const valor = String(linha[diaAtual] ?? "").trim();
+            if (!campo.startsWith("prato:") || !valor) continue;
+            const nome = campo.slice(6).trim();
+            if (!nome) continue;
+            fragmento.appendChild(criarProduto({
+                nome,
+                preco: formatarPrecoDiaria(valor),
+                descricao: ""
+            }));
+        }
+
         camposDiarias.forEach(campo => {
-
             document.getElementById(campo).textContent =
-                dados[campo] ?? "";
-
+                campo.startsWith("preco_")
+                    ? formatarPrecoDiaria(dados[campo])
+                    : dados[campo] ?? "";
         });
+        document.getElementById("lista-diarias").replaceChildren(fragmento);
 
         conteudo.hidden = false;
         status.hidden = true;
