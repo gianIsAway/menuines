@@ -57,9 +57,21 @@ async function carregarDiarias() {
             const titulo = document.createElement("h2");
             titulo.textContent = categoria;
             secao.appendChild(titulo);
+            const menuCompleto = categoria === "Menu completo";
+            if (menuCompleto) {
+                const descricoes = [...new Set(itens.map(p => p.descricao?.trim()).filter(Boolean))];
+                if (descricoes.length) {
+                    const explicacao = document.createElement("p");
+                    explicacao.className = "item-descricao";
+                    explicacao.style.textAlign = "center";
+                    explicacao.style.margin = "0 0 15px";
+                    explicacao.textContent = descricoes.join(" / ");
+                    fragmento.appendChild(explicacao);
+                }
+            }
             for (const p of itens) {
                 const valor = String(p.preco ?? "").trim();
-                secao.appendChild(criarProduto({...p, preco: valor && !valor.includes("€") ? valor + " €" : valor}));
+                secao.appendChild(criarProduto({...p, descricao: menuCompleto ? "" : p.descricao, preco: valor && !valor.includes("€") ? valor + " €" : valor}));
             }
             fragmento.appendChild(secao);
         }
