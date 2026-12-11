@@ -110,7 +110,7 @@ async function carregarDiarias() {
             fragmento.appendChild(criarProduto({
                 nome,
                 preco: formatarPrecoDiaria(valor),
-                descricao: ""
+                descricao: dados[`acompanhamento:${nome}`] ?? ""
             }));
         }
 
