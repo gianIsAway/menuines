@@ -85,6 +85,8 @@ async function carregarDiarias() {
     }
 }
 
+
+
 // CRIAR UM PRODUTO
 
 function criarProduto(produto) {
@@ -203,6 +205,20 @@ async function carregarCarta(tipo) {
             titulo.textContent = categoria;
 
             secao.appendChild(titulo);
+
+            if (tipo === "carta" && categoria === "Sugestões da Chef") {
+                const aviso = document.createElement("p");
+                aviso.className = "aviso-sugestoes";
+                Object.assign(aviso.style, {
+                    color: "#c6a36a",
+                    fontSize: "0.85rem",
+                    fontStyle: "italic",
+                    lineHeight: "1.5",
+                    margin: "4px 0 16px"
+                });
+                aviso.textContent = "Sugestões disponíveis exclusivamente durante o mês de dezembro.";
+                secao.appendChild(aviso);
+            }
 
             itens.forEach(produto => {
                 secao.appendChild(criarProduto(produto));

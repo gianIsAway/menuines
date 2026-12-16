@@ -228,6 +228,15 @@ h2 {
     padding: 20px 0;
 }
 
+.aviso-sugestoes {
+    color: #c6a36a;
+    font-size: 0.85rem;
+    font-style: italic;
+    font-weight: normal;
+    line-height: 1.5;
+    margin: 4px 0 16px;
+}
+
 /* RODAPÉ */
 
 footer {
