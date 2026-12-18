@@ -308,3 +308,38 @@ footer p {
         scroll-behavior: auto;
     }
 }
+
+
+/* SELETOR DE IDIOMAS */
+.idiomas {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 7px;
+    margin: 18px auto 0;
+}
+.idioma {
+    min-width: 42px;
+    padding: 7px 10px;
+    border: 1px solid var(--dourado);
+    border-radius: 3px;
+    background: transparent;
+    color: var(--dourado);
+    font-size: 12px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background .2s, color .2s;
+}
+.idioma:hover,
+.idioma.ativo {
+    background: var(--dourado);
+    color: var(--fundo);
+}
+.idioma:focus-visible {
+    outline: 2px solid var(--texto);
+    outline-offset: 3px;
+}
+@media (max-width: 480px) {
+    .idiomas { margin-top: 14px; }
+    .idioma { min-width: 40px; padding: 7px 8px; }
+}

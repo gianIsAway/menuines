@@ -6,28 +6,32 @@
     <meta name="viewport"
           content="width=device-width, initial-scale=1.0">
 
-    <title>Carta |  Four Kitchens</title>
+    <title>Four Kitchens | Menu</title>
 
     <link rel="icon" type="image/png" href="favicon.png">
-    <link rel="stylesheet" href="style.css?v=5">
+    <link rel="stylesheet" href="style.css?v=6">
 
     <script src="https://cdn.jsdelivr.net/npm/papaparse@5.4.1/papaparse.min.js" defer></script>
-    <script src="script.js?v=9" defer></script>
+    <script src="script.js?v=10" defer></script>
 </head>
 <body>
 
     <header class="cabecalho">
-        <img src="logo.png"
-             alt="Four Kitchens"
-             class="logo">
+        <img src="logo.png" alt="Four Kitchens" class="logo">
+        <div class="idiomas" role="group" aria-label="Language">
+            <button type="button" data-lang="pt" class="idioma ativo" aria-pressed="true">PT</button>
+            <button type="button" data-lang="en" class="idioma" aria-pressed="false">EN</button>
+            <button type="button" data-lang="es" class="idioma" aria-pressed="false">ES</button>
+            <button type="button" data-lang="fr" class="idioma" aria-pressed="false">FR</button>
+        </div>
     </header>
 
     <!-- Navegação fixa -->
     <nav class="navegacao">
-        <a href="#carta" class="ativo">Carta</a>
-        <a href="#diarias">Diárias</a>
-        <a href="#bebidas">Bebidas</a>
-        <a href="#vinhos">Vinhos</a>
+        <a href="#carta" class="ativo" data-i18n="navCarta">Carta</a>
+        <a href="#diarias" data-i18n="navDiarias">Diárias</a>
+        <a href="#bebidas" data-i18n="navBebidas">Bebidas</a>
+        <a href="#vinhos" data-i18n="navVinhos">Vinhos</a>
     </nav>
 
     <main class="menu">
@@ -37,19 +41,17 @@
 
             <div class="titulo">
                 <p> Four Kitchens</p>
-                <h1>Carta da Casa</h1>
+                <h1 data-i18n="cartaTitulo">Carta da Casa</h1>
             </div>
 
             <div id="lista-carta" aria-live="polite">
-                A carregar a carta...
+                <span data-i18n="loadingCarta">A carregar a carta...</span>
             </div>
 
             <div class="aviso-alergenios">
-    <h2>Alergénios e intolerâncias alimentares</h2>
+    <h2 data-i18n="alergeniosTitulo">Alergénios e intolerâncias alimentares</h2>
     <p>
-        Caso tenha alguma alergia ou intolerância
-        alimentar, por favor, informe a nossa equipa
-        antes de efetuar o seu pedido.
+        <span data-i18n="alergeniosTexto">Caso tenha alguma alergia ou intolerância alimentar, por favor, informe a nossa equipa antes de efetuar o seu pedido.</span>
     </p>
 </div>
 
@@ -59,24 +61,22 @@
         <section id="diarias" class="secao-menu">
 
             <p id="status" role="status">
-                A carregar o menu...
+                <span data-i18n="loadingMenu">A carregar o menu...</span>
             </p>
 
             <div id="conteudo" hidden>
 
                 <div class="titulo">
-                    <h1>Menu Diário</h1>
+                    <h1 data-i18n="diariasTitulo">Menu Diário</h1>
                 </div>
                 <div id="lista-diarias"></div>
-                <div class="rodape-diarias"><p>Peça a nossa carta e bom apetite!</p></div>
+                <div class="rodape-diarias"><p data-i18n="diariasRodape">Peça a nossa carta e bom apetite!</p></div>
             </div>
 
 <div class="aviso-alergenios">
-    <h2>Alergénios e intolerâncias alimentares</h2>
+    <h2 data-i18n="alergeniosTitulo">Alergénios e intolerâncias alimentares</h2>
     <p>
-        Caso tenha alguma alergia ou intolerância
-        alimentar, por favor, informe a nossa equipa
-        antes de efetuar o seu pedido.
+        <span data-i18n="alergeniosTexto">Caso tenha alguma alergia ou intolerância alimentar, por favor, informe a nossa equipa antes de efetuar o seu pedido.</span>
     </p>
 </div>
 
@@ -87,11 +87,11 @@
 
             <div class="titulo">
                 <p> Four Kitchens</p>
-                <h1>Carta de Bebidas</h1>
+                <h1 data-i18n="bebidasTitulo">Carta de Bebidas</h1>
             </div>
 
             <div id="lista-bebidas" aria-live="polite">
-                A carregar as bebidas...
+                <span data-i18n="loadingBebidas">A carregar as bebidas...</span>
             </div>
 
         </section>
@@ -101,11 +101,11 @@
 
             <div class="titulo">
                 <p>Four Kitchens</p>
-                <h1>Carta de Vinhos</h1>
+                <h1 data-i18n="vinhosTitulo">Carta de Vinhos</h1>
             </div>
 
             <div id="lista-vinhos" aria-live="polite">
-                A carregar a carta de vinhos...
+                <span data-i18n="loadingVinhos">A carregar a carta de vinhos...</span>
             </div>
 
         </section>
@@ -115,11 +115,11 @@
                  alt=" Four Kitchens"
                  class="logo-rodape">
 
-            <p>Obrigado pela sua visita.</p>
-            <p>Bom apetite!</p>
+            <p data-i18n="obrigado">Obrigado pela sua visita.</p>
+            <p data-i18n="bomApetite">Bom apetite!</p>
 
             <a href="#carta" class="voltar">
-                Voltar ao início da carta ↑
+                <span data-i18n="voltar">Voltar ao início da carta ↑</span>
             </a>
         </footer>
 
